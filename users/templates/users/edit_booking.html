@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+
+{% block title %}Редагувати запис | Зоряний{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="fas fa-edit me-2"></i>Редагування запису</h2>
+                </div>
+                <div class="card-body">
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label for="id_service" class="form-label fw-bold">
+                                <i class="fas fa-dumbbell text-primary me-2"></i>Оберіть послугу
+                            </label>
+                            {{ form.service }}
+                            <div class="invalid-feedback">
+                                Будь ласка, оберіть послугу.
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="id_lesson_type" class="form-label fw-bold">
+                                <i class="fas fa-chalkboard-teacher text-primary me-2"></i>Тип заняття
+                            </label>
+                            {{ form.lesson_type }}
+                            <div class="invalid-feedback">
+                                Будь ласка, оберіть тип заняття.
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-user-tie text-primary me-2"></i>Вибір тренера
+                            </label>
+                            <div id="trainers-container" class="row g-3">
+                                <!-- Тренери будуть додані сюди через JavaScript -->
+                            </div>
+                            <input type="hidden" id="id_trainer" name="trainer" value="{{ form.trainer.value|default_if_none:'' }}" required>
+                            <div class="invalid-feedback">
+                                Будь ласка, оберіть тренера.
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6 mb-4">
+                                <label for="id_date" class="form-label fw-bold">
+                                    <i class="far fa-calendar-alt text-primary me-2"></i>Дата
+                                </label>
+                                {{ form.date }}
+                                <div class="invalid-feedback">
+                                    Будь ласка, оберіть коректну дату.
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label for="id_time" class="form-label fw-bold">
+                                    <i class="far fa-clock text-primary me-2"></i>Час
+                                </label>
+                                {{ form.time }}
+                                <div class="invalid-feedback">
+                                    Будь ласка, оберіть коректний час.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="{% url 'profile' %}" class="btn btn-secondary me-md-2">
+                                <i class="fas fa-times me-2"></i>Скасувати
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Зберегти зміни
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const serviceSelect = document.getElementById('id_service');
+    const trainersContainer = document.getElementById('trainers-container');
+    const trainerInput = document.getElementById('id_trainer');
+
+    // Дані про тренерів для кожної послуги
+    const trainers = {
+        'fitness': [
+            {
+                name: 'Кошмелюк Андрій',
+                photo: 'https://via.placeholder.com/150',
+                description: '1 категорія. Спеціалізація: силові тренування, кардіо.',
+                rating: '★★★★★'
+            },
+            {
+                name: 'Савчук Світлана',
+                photo: 'https://via.placeholder.com/150',
+                description: '2 категорія. Спеціалізація: кардіо, стретчинг.',
+                rating: '★★★★☆'
+            },
+            {
+                name: 'Ільків Олександр',
+                photo: 'https://via.placeholder.com/150',
+                description: '3 категорія. Спеціалізація: новачками та професіоналами.',
+                rating: '★★★☆☆'
+            },
+        ],
+        'pool': [
+            {
+                name: 'Шульга Захарій',
+                photo: 'https://via.placeholder.com/150',
+                description: 'Інструктор з плавання. Навчає дорослих та дітей.',
+                rating: '★★★★★'
+            },
+            {
+                name: 'Железняк Настя',
+                photo: 'https://via.placeholder.com/150',
+                description: 'Мастер спорту з плавання. Спеціалізація: спортивне плавання.',
+                rating: '★★★★☆'
+            },
+        ],
+        'yoga': [
+            {
+                name: 'Сендецький Артем',
+                photo: 'https://via.placeholder.com/150',
+                description: '1 категорія. Працює з різними стилями: хатха, віньяса.',
+                rating: '★★★★★'
+            },
+            {
+                name: 'Томенко Оля',
+                photo: 'https://via.placeholder.com/150',
+                description: '2 категорія. Спеціалізація: терапевтична йога.',
+                rating: '★★★★☆'
+            },
+        ],
+        'massage': [
+            {
+                name: 'Волинський Артур',
+                photo: 'https://via.placeholder.com/150',
+                description: '3 категорія. Масажист з 10-річним досвідом. Спеціалізація: лікувальний масаж.',
+                rating: '★★★★★'
+            },
+        ],
+    };
+
+    // Функція для створення картки тренера
+    function createTrainerCard(trainer) {
+        const card = document.createElement('div');
+        card.className = 'col-md-6 col-lg-4';
+        card.innerHTML = `
+            <div class="card trainer-card h-100">
+                <img src="${trainer.photo}" class="card-img-top" alt="${trainer.name}" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">${trainer.name} <span class="badge bg-warning text-dark float-end">${trainer.rating}</span></h5>
+                    <p class="card-text text-muted">${trainer.description}</p>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <button type="button" class="btn btn-outline-primary w-100 select-trainer">
+                        <i class="fas fa-check me-2"></i>Обрати
+                    </button>
+                </div>
+            </div>
+        `;
+        return card;
+    }
+
+    // Оновлення списку тренерів при зміні послуги
+    serviceSelect.addEventListener('change', function () {
+        const selectedService = serviceSelect.value;
+        const serviceTrainers = trainers[selectedService] || [];
+
+        // Очистити контейнер з тренерами
+        trainersContainer.innerHTML = '';
+
+        // Додати нових тренерів
+        serviceTrainers.forEach(trainer => {
+            const card = createTrainerCard(trainer);
+            trainersContainer.appendChild(card);
+        });
+
+        // Виділити обраного тренера, якщо він вже вибраний
+        const selectedTrainer = trainerInput.value;
+        if (selectedTrainer) {
+            const trainerCards = trainersContainer.querySelectorAll('.trainer-card');
+            trainerCards.forEach(card => {
+                const trainerName = card.querySelector('.card-title').textContent.split(' ★')[0].trim();
+                if (trainerName === selectedTrainer) {
+                    card.classList.add('border-primary', 'border-3');
+                    card.querySelector('.select-trainer').classList.remove('btn-outline-primary');
+                    card.querySelector('.select-trainer').classList.add('btn-primary');
+                }
+            });
+        }
+    });
+
+    // Обробник кліку для вибору тренера
+    trainersContainer.addEventListener('click', function (e) {
+        if (e.target.classList.contains('select-trainer') || e.target.closest('.select-trainer')) {
+            const btn = e.target.classList.contains('select-trainer') ? e.target : e.target.closest('.select-trainer');
+            const card = btn.closest('.trainer-card');
+            const trainerName = card.querySelector('.card-title').textContent.split(' ★')[0].trim();
+
+            // Виділити обрану картку
+            document.querySelectorAll('.trainer-card').forEach(c => {
+                c.classList.remove('border-primary', 'border-3');
+                c.querySelector('.select-trainer').classList.remove('btn-primary');
+                c.querySelector('.select-trainer').classList.add('btn-outline-primary');
+            });
+            card.classList.add('border-primary', 'border-3');
+            btn.classList.remove('btn-outline-primary');
+            btn.classList.add('btn-primary');
+
+            // Встановити значення тренера у приховане поле
+            trainerInput.value = trainerName;
+        }
+    });
+
+    // Ініціалізація списку тренерів при завантаженні сторінки
+    if (serviceSelect.value) {
+        serviceSelect.dispatchEvent(new Event('change'));
+    }
+
+    // Валідація форми
+    const form = document.querySelector('form.needs-validation');
+    const dateInput = document.getElementById('id_date');
+    const timeInput = document.getElementById('id_time');
+
+    form.addEventListener('submit', function (event) {
+        let isValid = true;
+
+        // Перевірка дати
+        const selectedDate = new Date(dateInput.value);
+        const currentDate = new Date();
+        currentDate.setHours(0, 0, 0, 0);
+
+        if (!dateInput.value || selectedDate < currentDate) {
+            dateInput.classList.add('is-invalid');
+            dateInput.nextElementSibling.textContent = "Дата не може бути в минулому.";
+            isValid = false;
+        } else {
+            dateInput.classList.remove('is-invalid');
+        }
+
+        // Перевірка часу
+        const selectedTime = timeInput.value;
+        if (selectedTime) {
+            const hour = parseInt(selectedTime.split(':')[0], 10);
+            if (hour < 8 || hour >= 22) {
+                timeInput.classList.add('is-invalid');
+                timeInput.nextElementSibling.textContent = "Час повинен бути між 8:00 та 22:00.";
+                isValid = false;
+            } else {
+                timeInput.classList.remove('is-invalid');
+            }
+        } else {
+            timeInput.classList.add('is-invalid');
+            timeInput.nextElementSibling.textContent = "Будь ласка, оберіть час.";
+            isValid = false;
+        }
+
+        // Перевірка вибору тренера
+        if (!trainerInput.value) {
+            document.querySelector('#trainers-container').nextElementSibling.classList.add('d-block');
+            isValid = false;
+        } else {
+            document.querySelector('#trainers-container').nextElementSibling.classList.remove('d-block');
+        }
+
+        if (!isValid) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        form.classList.add('was-validated');
+    });
+});
+</script>
+
+<style>
+    .card {
+        border-radius: 0.5rem;
+        overflow: hidden;
+    }
+    .card-header {
+        font-size: 1.25rem;
+    }
+    .trainer-card {
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .trainer-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    .trainer-card.selected {
+        border: 3px solid #0d6efd !important;
+    }
+    .select-trainer {
+        transition: all 0.2s;
+    }
+    .invalid-feedback {
+        display: none;
+        color: #dc3545;
+        font-size: 0.875em;
+    }
+    .was-validated .form-control:invalid ~ .invalid-feedback,
+    .was-validated .form-control:invalid ~ .invalid-feedback {
+        display: block;
+    }
+</style>
+{% endblock %}

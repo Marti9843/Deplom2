@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}Особистий кабінет | Зоряний{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Заголовок -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 mb-3"><i class="fas fa-user-circle text-primary me-2"></i>Особистий кабінет</h1>
+                <p class="lead">Керуйте своїми даними та записами на тренування</p>
+            </div>
+
+            <!-- Картка з особистими даними -->
+            <div class="card border-0 shadow-lg mb-5">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="fas fa-id-card me-2"></i>Мої дані</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <i class="fas fa-user text-primary me-2"></i>
+                                    <strong>Ім'я:</strong> {{ user.first_name }}
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-user-tag text-primary me-2"></i>
+                                    <strong>Прізвище:</strong> {{ user.last_name }}
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-at text-primary me-2"></i>
+                                    <strong>Логін:</strong> {{ user.username }}
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <i class="fas fa-envelope text-primary me-2"></i>
+                                    <strong>Email:</strong> {{ user.email }}
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-phone text-primary me-2"></i>
+                                    <strong>Телефон:</strong> {{ user.phonenumber|default:"Не вказано" }}
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-calendar-plus text-primary me-2"></i>
+                                    <strong>Дата реєстрації:</strong> {{ user.date_joined|date:"d.m.Y" }}
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent text-center">
+                    <a href="{% url 'profile_update' %}" class="btn btn-primary px-4">
+                        <i class="fas fa-edit me-2"></i>Редагувати профіль
+                    </a>
+                </div>
+            </div>
+
+            <!-- Картка з записами -->
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Мої записи на тренування</h2>
+                        <a href="{% url 'services_booking' %}" class="btn btn-light btn-sm">
+                            <i class="fas fa-plus me-1"></i>Новий запис
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if bookings %}
+                    <div class="row row-cols-1 row-cols-md-2 g-4">
+                        {% for booking in bookings %}
+                        <div class="col">
+                            <div class="card h-100 border-primary">
+                                <div class="card-header bg-light">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0">
+                                            <i class="fas fa-{% if booking.service == 'fitness' %}dumbbell{% elif booking.service == 'pool' %}swimming-pool{% elif booking.service == 'yoga' %}spa{% else %}hands-helping{% endif %} text-primary me-2"></i>
+                                            {{ booking.get_service_display }}
+                                        </h5>
+                                        <span class="badge bg-{% if booking.date < now.date %}secondary{% else %}success{% endif %}">
+                                            {% if booking.date < now.date %}Завершено{% else %}Активний{% endif %}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">
+                                            <i class="fas fa-chalkboard-teacher text-primary me-2"></i>
+                                            <strong>Тип:</strong> {{ booking.get_lesson_type_display }}
+                                        </li>
+                                        {% if booking.subscription %}
+                                        <li class="list-group-item">
+                                            <i class="fas fa-ticket-alt text-primary me-2"></i>
+                                            <strong>Абонемент:</strong> {{ booking.get_subscription_display }}
+                                        </li>
+                                        {% endif %}
+                                        {% if booking.trainer %}
+                                        <li class="list-group-item">
+                                            <i class="fas fa-user-tie text-primary me-2"></i>
+                                            <strong>Тренер:</strong> {{ booking.trainer }}
+                                        </li>
+                                        {% endif %}
+                                        <li class="list-group-item">
+                                            <i class="far fa-calendar-alt text-primary me-2"></i>
+                                            <strong>Дата:</strong> {{ booking.date|date:"d.m.Y" }}
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="far fa-clock text-primary me-2"></i>
+                                            <strong>Час:</strong> {{ booking.time|time:"H:i" }}
+                                        </li>
+                                        <li class="list-group-item">
+                                            <i class="fas fa-calendar-plus text-primary me-2"></i>
+                                            <strong>Запис створено:</strong> {{ booking.created_at|date:"d.m.Y H:i" }}
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <div class="d-flex justify-content-between">
+                                        <a href="{% url 'edit_booking' booking.id %}" class="btn btn-warning">
+                                            <i class="fas fa-edit me-1"></i>Редагувати
+                                        </a>
+                                        <a href="{% url 'delete_booking' booking.id %}" class="btn btn-danger">
+                                            <i class="fas fa-trash-alt me-1"></i>Скасувати
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info text-center">
+                        <i class="fas fa-info-circle me-2"></i>У вас немає активних записів на тренування
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="{% url 'services_booking' %}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Записатися на тренування
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+                {% if bookings %}
+                <div class="card-footer bg-light">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>Всього записів: {{ bookings.count }}
+                        </small>
+                        <small class="text-muted">
+                            <i class="fas fa-sync-alt me-1"></i>Оновлено: {% now "d.m.Y H:i" %}
+                        </small>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 0.5rem;
+        overflow: hidden;
+        /* Видалено transition */
+    }
+    /* Видалено :hover ефекти */
+    .card-header {
+        font-size: 1.25rem;
+    }
+    .list-group-item {
+        border-left: 0;
+        border-right: 0;
+        padding: 0.75rem 1.25rem;
+    }
+    .btn-warning {
+        color: #212529;
+    }
+    .card.border-primary {
+        border: 2px solid #0d6efd !important;
+    }
+    .badge {
+        font-size: 0.8rem;
+        padding: 0.35em 0.65em;
+    }
+</style>
+{% endblock %}

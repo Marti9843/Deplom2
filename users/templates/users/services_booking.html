@@ -1,0 +1,725 @@
+{% extends "base.html" %}
+
+{% block title %}Запис на послуги | Зоряний{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="fas fa-calendar-plus me-2"></i>Запис на послуги</h2>
+                </div>
+                <div class="card-body">
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Вибір послуги -->
+                        <div class="mb-4">
+                            <label for="id_service" class="form-label fw-bold">
+                                <i class="fas fa-dumbbell text-primary me-2"></i>Оберіть послугу
+                            </label>
+                            <select class="form-select" id="id_service" name="service" required>
+                                <option value="" selected disabled>-- Оберіть послугу --</option>
+                                <option value="fitness">Фітнес-зал</option>
+                                <option value="pool">Басейн</option>
+                                <option value="yoga">Йога</option>
+                                <option value="massage">Масаж</option>
+                            </select>
+                            <div class="invalid-feedback">
+                                Будь ласка, оберіть послугу.
+                            </div>
+                        </div>
+
+                        <!-- Вибір типу заняття -->
+                        <div class="mb-4">
+                            <label for="id_lesson_type" class="form-label fw-bold">
+                                <i class="fas fa-chalkboard-teacher text-primary me-2"></i>Тип заняття
+                            </label>
+                            <select class="form-select" id="id_lesson_type" name="lesson_type" required>
+                                <option value="" selected disabled>-- Оберіть тип --</option>
+                                <!-- Опції будуть додані через JavaScript -->
+                            </select>
+                            <small id="lessonTypeHelp" class="form-text text-muted"></small>
+                            <div class="invalid-feedback">
+                                Будь ласка, оберіть тип заняття.
+                            </div>
+                        </div>
+
+                        <!-- Вибір типу абонементу -->
+                        <div class="mb-4" id="subscription-section" style="display: none;">
+                            <label for="id_subscription" class="form-label fw-bold">
+                                <i class="fas fa-ticket-alt text-primary me-2"></i>Тип абонементу
+                            </label>
+                            <select class="form-select" id="id_subscription" name="subscription">
+                                <option value="" selected disabled>-- Оберіть абонемент --</option>
+                                <!-- Опції будуть додані через JavaScript -->
+                            </select>
+                            <div class="invalid-feedback">
+                                Будь ласка, оберіть тип абонементу.
+                            </div>
+                        </div>
+
+                        <!-- Вибір тренера -->
+                        <div class="mb-4" id="trainer-section" style="display: none;">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-user-tie text-primary me-2"></i>Вибір спеціаліста
+                            </label>
+                            <div id="trainers-container" class="row g-3">
+                                <!-- Тренери будуть додані сюди через JavaScript -->
+                            </div>
+                            <input type="hidden" id="id_trainer" name="trainer">
+                            <div class="invalid-feedback">
+                                Будь ласка, оберіть спеціаліста.
+                            </div>
+                        </div>
+
+                        <!-- Розклад групових занять -->
+                        <div class="mb-4" id="schedule-section" style="display: none;">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-calendar-alt text-primary me-2"></i>Розклад групових занять
+                            </label>
+                            <div id="schedule-container" class="table-responsive">
+                                <!-- Розклад буде доданий через JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Дата та час -->
+                        <div class="row g-3" id="datetime-section">
+                            <div class="col-md-6 mb-4">
+                                <label for="id_date" class="form-label fw-bold">
+                                    <i class="far fa-calendar-alt text-primary me-2"></i>Дата
+                                </label>
+                                <input type="date" class="form-control" id="id_date" name="date" required>
+                                <div class="invalid-feedback">
+                                    Будь ласка, оберіть коректну дату.
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label for="id_time" class="form-label fw-bold">
+                                    <i class="far fa-clock text-primary me-2"></i>Час
+                                </label>
+                                <input type="time" class="form-control" id="id_time" name="time" required>
+                                <div class="invalid-feedback">
+                                    Будь ласка, оберіть коректний час.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-check-circle me-2"></i>Підтвердити запис
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const serviceSelect = document.getElementById('id_service');
+    const subscriptionSection = document.getElementById('subscription-section');
+    const subscriptionSelect = document.getElementById('id_subscription');
+    const lessonTypeSelect = document.getElementById('id_lesson_type');
+    const lessonTypeHelp = document.getElementById('lessonTypeHelp');
+    const trainersContainer = document.getElementById('trainers-container');
+    const trainerInput = document.getElementById('id_trainer');
+    const trainerSection = document.getElementById('trainer-section');
+    const scheduleSection = document.getElementById('schedule-section');
+    const scheduleContainer = document.getElementById('schedule-container');
+    const datetimeSection = document.getElementById('datetime-section');
+    const form = document.querySelector('form.needs-validation');
+
+    // Типи абонементів для різних послуг
+    const subscriptions = {
+        'fitness': {
+            'self': [
+                {name: '1 тренування (8:00-22:00)', value: 'single_full'},
+                {name: '8 тренувань (8:00-17:00)', value: 'pack8_day'},
+                {name: '8 тренувань (8:00-22:00)', value: 'pack8_full'},
+                {name: '12 тренувань (8:00-17:00)', value: 'pack12_day'},
+                {name: '12 тренувань (8:00-22:00)', value: 'pack12_full'},
+                {name: '36 тренувань (8:00-22:00)', value: 'pack36_full'},
+                {name: 'Безлімітний 1 місяць (8:00-17:00)', value: 'unlimited1_month_day'},
+                {name: 'Безлімітний 1 місяць (8:00-22:00)', value: 'unlimited1_month_full'},
+                {name: 'Безлімітний 3 місяці (8:00-17:00)', value: 'unlimited3_months_day'},
+                {name: 'Безлімітний 3 місяці (8:00-22:00)', value: 'unlimited3_months_full'},
+                {name: 'Безлімітний 6 місяців (8:00-22:00)', value: 'unlimited6_months_full'},
+                {name: 'Безлімітний 12 місяців (8:00-22:00)', value: 'unlimited12_months_full'}
+            ],
+            'individual': [
+                {name: '1 тренування', value: 'single'},
+                {name: '8 тренувань', value: 'pack8'},
+                {name: '12 тренувань', value: 'pack12'}
+            ],
+            'group': [
+                {name: '1 тренування', value: 'single'},
+                {name: '12 тренувань', value: 'pack12'}
+            ]
+        },
+        'pool': {
+            'self': [
+                {name: '1 відвідування (8:00-22:00)', value: 'single_full'},
+                {name: '8 відвідувань (8:00-17:00)', value: 'pack8_day'},
+                {name: '8 відвідувань (8:00-22:00)', value: 'pack8_full'},
+                {name: '12 відвідувань (8:00-17:00)', value: 'pack12_day'},
+                {name: '12 відвідувань (8:00-22:00)', value: 'pack12_full'},
+                {name: '36 відвідувань (8:00-22:00)', value: 'pack36_full'},
+                {name: 'Безлімітний 1 місяць (8:00-17:00)', value: 'unlimited1_month_day'},
+                {name: 'Безлімітний 1 місяць (8:00-22:00)', value: 'unlimited1_month_full'},
+                {name: 'Безлімітний 3 місяці (8:00-22:00)', value: 'unlimited3_months_full'},
+                {name: 'Безлімітний 6 місяців (8:00-22:00)', value: 'unlimited6_months_full'},
+                {name: 'Безлімітний 12 місяців (8:00-22:00)', value: 'unlimited12_months_full'}
+            ],
+            'individual': [
+                {name: '1 тренування', value: 'single'},
+                {name: '8 тренувань', value: 'pack8'},
+                {name: '12 тренувань', value: 'pack12'}
+            ],
+            'group': [
+                {name: '1 тренування', value: 'single'},
+                {name: '12 тренувань', value: 'pack12'}
+            ]
+        },
+        'yoga': {
+            'group': [
+                {name: '1 заняття', value: 'single'},
+                {name: '12 занять', value: 'pack12'}
+            ]
+        },
+        'massage': {
+            'individual': [
+                {name: '1 сеанс', value: 'single'},
+                {name: '5 сеансів', value: 'pack5'},
+                {name: '10 сеансів', value: 'pack10'}
+            ]
+        }
+    };
+
+    // Розклад групових занять
+    const groupSchedules = {
+        'fitness': [
+            {
+                name: 'Body Pump',
+                time: '08:00 - 09:30',
+                days: 'Понеділок, Середа, П\'ятниця',
+                trainers: ['Іван Петренко', 'Ольга Сидоренко']
+            },
+            {
+                name: 'Zumba',
+                time: '10:00 - 11:30',
+                days: 'Понеділок, Середа, П\'ятниця',
+                trainers: ['Марія Ковальчук', 'Андрій Мельник']
+            },
+            {
+                name: 'Розтяжка',
+                time: '12:00 - 13:30',
+                days: 'Понеділок, Середа, П\'ятниця',
+                trainers: ['Наталія Шевченко', 'Вікторія Бондар']
+            },
+            {
+                name: 'Strong NATION',
+                time: '14:00 - 15:30',
+                days: 'Понеділок, Середа, П\'ятниця',
+                trainers: ['Олександр Лисенко', 'Юлія Павленко']
+            },
+            {
+                name: 'МФР або міофасціальний реліз',
+                time: '16:00 - 17:30',
+                days: 'Понеділок, Середа, П\'ятниця',
+                trainers: ['Анна Коваль', 'Максим Ткаченко']
+            },
+            {
+                name: 'Табата',
+                time: '18:00 - 19:30',
+                days: 'Понеділок, Середа, П\'ятниця',
+                trainers: ['Віталій Семенюк', 'Аліна Григоренко']
+            }
+        ],
+        'pool': [
+            {
+                name: 'Групові заняття з плавання',
+                time: '08:00 - 09:30',
+                days: 'Вівторок, Четвер, Субота',
+                trainers: ['Сергій Волинець', 'Ірина Мальована']
+            },
+            {
+                name: 'Групові заняття з плавання',
+                time: '10:00 - 11:30',
+                days: 'Вівторок, Четвер, Субота',
+                trainers: ['Сергій Волинець', 'Ірина Мальована']
+            },
+            {
+                name: 'Групові заняття з плавання',
+                time: '12:00 - 13:30',
+                days: 'Вівторок, Четвер, Субота',
+                trainers: ['Сергій Волинець', 'Ірина Мальована']
+            },
+            {
+                name: 'Групові заняття з плавання',
+                time: '14:00 - 15:30',
+                days: 'Вівторок, Четвер, Субота',
+                trainers: ['Сергій Волинець', 'Ірина Мальована']
+            },
+            {
+                name: 'Групові заняття з плавання',
+                time: '16:00 - 17:30',
+                days: 'Вівторок, Четвер, Субота',
+                trainers: ['Сергій Волинець', 'Ірина Мальована']
+            },
+            {
+                name: 'Групові заняття з плавання',
+                time: '18:00 - 19:30',
+                days: 'Вівторок, Четвер, Субота',
+                trainers: ['Сергій Волинець', 'Ірина Мальована']
+            }
+        ],
+        'yoga': [
+            {
+                name: 'Хатха-йога (ранкове заняття)',
+                time: '08:00 - 09:30',
+                days: 'Понеділок, Середа, П\'ятниця',
+                trainers: ['Оксана Мельник', 'Вікторія Ковальчук']
+            },
+            {
+                name: 'Хатха-йога (денне заняття)',
+                time: '16:00 - 17:30',
+                days: 'Понеділок, Середа, П\'ятниця',
+                trainers: ['Оксана Мельник', 'Вікторія Ковальчук']
+            },
+            {
+                name: 'Хатха-йога (вечірнє заняття)',
+                time: '18:00 - 19:30',
+                days: 'Понеділок, Середа, П\'ятниця',
+                trainers: ['Оксана Мельник', 'Вікторія Ковальчук']
+            }
+        ]
+    };
+
+    // Дані про типи занять та тренерів
+    const serviceData = {
+        'fitness': {
+            lessonTypes: {
+                'self': {
+                    name: 'Самостійне тренування',
+                    description: 'Без тренера',
+                    trainers: []
+                },
+                'individual': {
+                    name: 'Індивідуальні тренування',
+                    description: 'Доступні персональні тренери',
+                    trainers: [
+                        {
+                            name: 'Сендецький Артем',
+                            category: '1 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Персональний тренер. Спеціалізація: кардіо.',
+                            rating: '★★★★★'
+                        },
+                        {
+                            name: 'Томенко Оля',
+                            category: '2 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Персональний тренер. Спеціалізація: стретчинг.',
+                            rating: '★★★★☆'
+                        },
+                        {
+                            name: 'Волинський Артур',
+                            category: '3 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Персональний тренер. Спеціалізація: кроссфіт.',
+                            rating: '★★★☆☆'
+                        }
+                    ]
+                },
+                'group': {
+                    name: 'Групові заняття',
+                    description: 'Доступні тренери групових занять',
+                    trainers: [
+                        {
+                            name: 'Кошмелюк Андрій',
+                            category: '1 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Сертифікований тренер групових занять. Досвід: 5 років.',
+                            rating: '★★★★★'
+                        },
+                        {
+                            name: 'Савчук Світлана',
+                            category: '2 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Спеціалізація: функціональні тренування.',
+                            rating: '★★★★☆'
+                        },
+                        {
+                            name: 'Ільків Олександр',
+                            category: '3 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Спеціалізація: силові тренування.',
+                            rating: '★★★☆☆'
+                        }
+                    ]
+                }
+            }
+        },
+        'pool': {
+            lessonTypes: {
+                'self': {
+                    name: 'Самостійне відвідування',
+                    description: 'Без тренера',
+                    trainers: []
+                },
+                'individual': {
+                    name: 'Індивідуальні тренування',
+                    description: 'Доступні персональні тренери',
+                    trainers: [
+                        {
+                            name: 'Коваленко Олексій',
+                            category: '1 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Персональний тренер з плавання. Досвід: 6 років.',
+                            rating: '★★★★★'
+                        },
+                        {
+                            name: 'Петренко Ірина',
+                            category: '2 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Персональний тренер з плавання. Досвід: 3 роки.',
+                            rating: '★★★★☆'
+                        },
+                        {
+                            name: 'Сидоренко Максим',
+                            category: '3 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Персональний тренер з плавання. Досвід: 1 рік.',
+                            rating: '★★★☆☆'
+                        }
+                    ]
+                },
+                'group': {
+                    name: 'Групові заняття',
+                    description: 'Доступні тренери групових занять',
+                    trainers: [
+                        {
+                            name: 'Мельник Анна',
+                            category: '1 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Інструктор з плавання. Досвід: 7 років.',
+                            rating: '★★★★★'
+                        },
+                        {
+                            name: 'Шевченко Віктор',
+                            category: '2 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Інструктор з плавання. Досвід: 4 роки.',
+                            rating: '★★★★☆'
+                        },
+                        {
+                            name: 'Бондаренко Олена',
+                            category: '3 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Інструктор з плавання. Досвід: 2 роки.',
+                            rating: '★★★☆☆'
+                        }
+                    ]
+                }
+            }
+        },
+        'yoga': {
+            lessonTypes: {
+                'group': {
+                    name: 'Групові заняття',
+                    description: 'Доступні тренери йоги',
+                    trainers: [
+                        {
+                            name: 'Ковальчук Олена',
+                            category: '1 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Сертифікований інструктор йоги. Досвід: 8 років.',
+                            rating: '★★★★★'
+                        },
+                        {
+                            name: 'Петренко Ірина',
+                            category: '2 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Інструктор йоги. Спеціалізація: хатха-йога.',
+                            rating: '★★★★☆'
+                        },
+                        {
+                            name: 'Сидоренко Максим',
+                            category: '3 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Інструктор йоги. Спеціалізація: віньяса.',
+                            rating: '★★★☆☆'
+                        }
+                    ]
+                }
+            }
+        },
+        'massage': {
+            lessonTypes: {
+                'individual': {
+                    name: 'Персональний сеанс',
+                    description: 'Доступні масажисти',
+                    trainers: [
+                        {
+                            name: 'Приходько Юрій',
+                            category: '2 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Професійний масажист. Досвід: 10 років.',
+                            rating: '★★★★★'
+                        },
+                        {
+                            name: 'Литвин Яна',
+                            category: '3 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Масажист. Спеціалізація: релаксуючий масаж.',
+                            rating: '★★★★☆'
+                        },
+                        {
+                            name: 'Мельник Олександр',
+                            category: '1 категорія',
+                            photo: 'https://via.placeholder.com/150',
+                            description: 'Масажист. Спеціалізація: лікувальний масаж.',
+                            rating: '★★★★★'
+                        }
+                    ]
+                }
+            }
+        }
+    };
+
+    // Оновлення послуги
+    serviceSelect.addEventListener('change', function() {
+        const selectedService = serviceSelect.value;
+
+        // Очистити всі залежні поля
+        subscriptionSelect.innerHTML = '<option value="" selected disabled>-- Оберіть абонемент --</option>';
+        lessonTypeSelect.innerHTML = '<option value="" selected disabled>-- Оберіть тип --</option>';
+        trainersContainer.innerHTML = '';
+        trainerInput.value = '';
+        scheduleContainer.innerHTML = '';
+
+        // Сховати всі секції
+        subscriptionSection.style.display = 'none';
+        trainerSection.style.display = 'none';
+        scheduleSection.style.display = 'none';
+        datetimeSection.style.display = 'flex';
+
+        // Оновити типи занять
+        if (selectedService && serviceData[selectedService]) {
+            const lessonTypes = serviceData[selectedService].lessonTypes;
+
+            for (const [key, value] of Object.entries(lessonTypes)) {
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = value.name;
+                lessonTypeSelect.appendChild(option);
+            }
+
+            if (Object.keys(lessonTypes).length > 0) {
+                lessonTypeHelp.textContent = lessonTypes[Object.keys(lessonTypes)[0]].description;
+            }
+        }
+    });
+
+    // Оновлення тренерів при зміні типу заняття
+    lessonTypeSelect.addEventListener('change', function() {
+        const selectedService = serviceSelect.value;
+        const selectedLessonType = lessonTypeSelect.value;
+
+        trainersContainer.innerHTML = '';
+        trainerInput.value = '';
+        scheduleContainer.innerHTML = '';
+        subscriptionSelect.innerHTML = '<option value="" selected disabled>-- Оберіть абонемент --</option>';
+
+        if (selectedService && selectedLessonType) {
+            const lessonType = serviceData[selectedService].lessonTypes[selectedLessonType];
+            lessonTypeHelp.textContent = lessonType.description;
+
+            // Показати абонементи для вибраного типу заняття
+            if (subscriptions[selectedService] && subscriptions[selectedService][selectedLessonType]) {
+                subscriptionSection.style.display = 'block';
+
+                subscriptions[selectedService][selectedLessonType].forEach(sub => {
+                    const option = document.createElement('option');
+                    option.value = sub.value;
+                    option.textContent = sub.name;
+                    subscriptionSelect.appendChild(option);
+                });
+            } else {
+                subscriptionSection.style.display = 'none';
+            }
+
+            // Показати розклад для групових занять
+            if (selectedLessonType === 'group' && groupSchedules[selectedService]) {
+                scheduleSection.style.display = 'block';
+                datetimeSection.style.display = 'none';
+
+                // Створити таблицю розкладу
+                const table = document.createElement('table');
+                table.className = 'table table-bordered table-hover';
+
+                const thead = document.createElement('thead');
+                thead.className = 'table-light';
+                thead.innerHTML = `
+                    <tr>
+                        <th>Час</th>
+                        <th>Тренування</th>
+                        <th>Дні</th>
+                        <th>Тренери</th>
+                        <th></th>
+                    </tr>
+                `;
+                table.appendChild(thead);
+
+                const tbody = document.createElement('tbody');
+                groupSchedules[selectedService].forEach(session => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${session.time}</td>
+                        <td>${session.name}</td>
+                        <td>${session.days}</td>
+                        <td>${session.trainers.join(', ')}</td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-sm btn-outline-primary select-session"
+                                    data-time="${session.time.split(' - ')[0]}">
+                                <i class="fas fa-check me-1"></i>Обрати
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+                table.appendChild(tbody);
+                scheduleContainer.appendChild(table);
+
+                // Обробник кліку на кнопку "Обрати" для розкладу
+                document.querySelectorAll('.select-session').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const time = this.getAttribute('data-time');
+                        const row = this.closest('tr');
+                        const trainers = row.cells[3].textContent.split(', ')[0]; // Беремо першого тренера
+
+                        // Встановити час
+                        document.getElementById('id_time').value = time;
+
+                        // Встановити тренера
+                        trainerInput.value = trainers;
+
+                        // Показати повідомлення про вибір
+                        alert(`Ви обрали заняття "${row.cells[1].textContent}" о ${time} з тренером ${trainers}.`);
+                    });
+                });
+            } else {
+                scheduleSection.style.display = 'none';
+                datetimeSection.style.display = 'flex';
+            }
+
+            if (lessonType.trainers.length > 0) {
+                trainerSection.style.display = 'block';
+                trainerInput.required = true;
+
+                lessonType.trainers.forEach(trainer => {
+                    const card = document.createElement('div');
+                    card.className = 'col-md-6 col-lg-4';
+                    card.innerHTML = `
+                        <div class="card trainer-card h-100">
+                            <img src="${trainer.photo}" class="card-img-top" alt="${trainer.name}" style="height: 200px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title">${trainer.name}</h5>
+                                <p class="card-text text-muted">
+                                    <strong>Категорія:</strong> ${trainer.category}<br>
+                                    ${trainer.description}
+                                </p>
+                                <span class="badge bg-warning text-dark">${trainer.rating}</span>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <button type="button" class="btn btn-outline-primary w-100 select-trainer" data-trainer="${trainer.name}">
+                                    <i class="fas fa-check me-2"></i>Обрати
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    trainersContainer.appendChild(card);
+                });
+
+                // Обробник кліку на кнопку "Обрати" для тренерів
+                document.querySelectorAll('.select-trainer').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const trainerName = this.getAttribute('data-trainer');
+                        trainerInput.value = trainerName;
+
+                        // Видалити виділення з усіх карток
+                        document.querySelectorAll('.trainer-card').forEach(card => {
+                            card.classList.remove('selected');
+                        });
+
+                        // Додати виділення до вибраної картки
+                        this.closest('.trainer-card').classList.add('selected');
+                    });
+                });
+            } else {
+                trainerSection.style.display = 'none';
+                trainerInput.required = false;
+            }
+        }
+    });
+
+    // Валідація форми перед відправкою
+    form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        form.classList.add('was-validated');
+    }, false);
+});
+</script>
+
+<style>
+    .card {
+        border-radius: 0.5rem;
+        overflow: hidden;
+    }
+    .card-header {
+        font-size: 1.25rem;
+    }
+    .trainer-card {
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .trainer-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    .trainer-card.selected {
+        border: 3px solid #0d6efd !important;
+    }
+    .select-trainer {
+        transition: all 0.2s;
+    }
+    .invalid-feedback {
+        display: none;
+        color: #dc3545;
+        font-size: 0.875em;
+    }
+    .was-validated .form-control:invalid ~ .invalid-feedback,
+    .was-validated .form-select:invalid ~ .invalid-feedback {
+        display: block;
+    }
+    .form-text {
+        font-size: 0.875em;
+        color: #6c757d;
+    }
+    .table-hover tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+    .select-session {
+        white-space: nowrap;
+    }
+</style>
+{% endblock %}

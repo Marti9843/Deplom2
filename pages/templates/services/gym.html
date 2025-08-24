@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+
+{% block title %}Фітнес-зал | Зоряний{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Заголовок -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 mb-3"><i class="fas fa-dumbbell text-primary me-2"></i>Фітнес-зал</h1>
+        <p class="lead">Професійне обладнання та індивідуальний підхід до кожного клієнта</p>
+    </div>
+
+    <!-- Характеристики -->
+    <div class="card border-0 shadow-lg mb-5">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0"><i class="fas fa-info-circle me-2"></i>Характеристики Фітнес-залу</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><i class="fas fa-ruler-combined text-primary me-2"></i>Площа: 360 кв.м</li>
+                        <li class="list-group-item"><i class="fas fa-dumbbell text-primary me-2"></i>Сучасне обладнання преміум-класу</li>
+                        <li class="list-group-item"><i class="fas fa-heartbeat text-primary me-2"></i>Кардіозона з 15 тренажерами</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><i class="fas fa-weight-hanging text-primary me-2"></i>Зона вільних ваг</li>
+                        <li class="list-group-item"><i class="fas fa-cogs text-primary me-2"></i>Силові тренажери</li>
+                        <li class="list-group-item"><i class="fas fa-user-tie text-primary me-2"></i>Дежурний тренер</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Графік роботи -->
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0"><i class="fas fa-clock me-2"></i>Графік роботи</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="alert alert-light">
+                        <h5 class="mb-2">Понеділок - П'ятниця</h5>
+                        <p class="mb-0">08:00 - 22:00</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="alert alert-light">
+                        <h5 class="mb-2">Субота</h5>
+                        <p class="mb-0">08:00 - 20:00</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="alert alert-light">
+                        <h5 class="mb-2">Неділя</h5>
+                        <p class="mb-0">Вихідний</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Прайс-лист -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="fas fa-tags me-2"></i>Прайс-лист</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Тип абонементу</th>
+                                    <th class="text-center">8:00-17:00</th>
+                                    <th class="text-center">8:00-22:00</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1 тренування</td>
+                                    <td class="text-center">-</td>
+                                    <td class="text-center">200 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>8 тренувань</td>
+                                    <td class="text-center">950 ₴</td>
+                                    <td class="text-center">1090 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>12 тренувань</td>
+                                    <td class="text-center">1090 ₴</td>
+                                    <td class="text-center">1190 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>36 тренувань</td>
+                                    <td class="text-center">-</td>
+                                    <td class="text-center">2990 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Безлімітний 1 місяць</td>
+                                    <td class="text-center">1090 ₴</td>
+                                    <td class="text-center">1290 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Безлімітний 3 місяці</td>
+                                    <td class="text-center">2490 ₴</td>
+                                    <td class="text-center">2990 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Безлімітний 6 місяців</td>
+                                    <td class="text-center">-</td>
+                                    <td class="text-center">5200 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Безлімітний 12 місяців</td>
+                                    <td class="text-center">-</td>
+                                    <td class="text-center">9500 ₴</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle me-2"></i>Знижка 10% для студентів, людей з інвалідністю та військових (за наявності відповідного посвідчення)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Персональні тренування -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="fas fa-user-tie me-2"></i>Персональні тренування</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Тренер</th>
+                                    <th>Категорія</th>
+                                    <th class="text-center">1 тренування</th>
+                                    <th class="text-center">8 тренувань</th>
+                                    <th class="text-center">12 тренувань</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Кошмелюк Андрій</td>
+                                    <td>1 категорія</td>
+                                    <td class="text-center">250 ₴</td>
+                                    <td class="text-center">1700 ₴</td>
+                                    <td class="text-center">2300 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Савчук Світлана</td>
+                                    <td>2 категорія</td>
+                                    <td class="text-center">300 ₴</td>
+                                    <td class="text-center">2100 ₴</td>
+                                    <td class="text-center">2900 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Ільків Олександр</td>
+                                    <td>3 категорія</td>
+                                    <td class="text-center">350 ₴</td>
+                                    <td class="text-center">2400 ₴</td>
+                                    <td class="text-center">3200 ₴</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Групові заняття -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="fas fa-users me-2"></i>Групові заняття</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Тренер</th>
+                                    <th>Категорія</th>
+                                    <th class="text-center">1 заняття</th>
+                                    <th class="text-center">8 занять</th>
+                                    <th class="text-center">12 занять</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Сендецький Артем</td>
+                                    <td>1 категорія</td>
+                                    <td class="text-center">150 ₴</td>
+                                    <td class="text-center">1000 ₴</td>
+                                    <td class="text-center">1400 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Томенко Оля</td>
+                                    <td>2 категорія</td>
+                                    <td class="text-center">200 ₴</td>
+                                    <td class="text-center">1400 ₴</td>
+                                    <td class="text-center">1900 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Волинський Артур</td>
+                                    <td>3 категорія</td>
+                                    <td class="text-center">250 ₴</td>
+                                    <td class="text-center">1800 ₴</td>
+                                    <td class="text-center">2400 ₴</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Важлива інформація -->
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0"><i class="fas fa-exclamation-circle me-2"></i>Важливо</h2>
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Персональні тренування з інструктором проводяться за попереднім записом або за наявності вільного тренера
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Повідомляти про відсутність на індивідуальному/груповому тренуванні не пізніше ніж за 3 години
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Групові тренування проводяться за попереднім записом та за умови присутності мінімум 2 осіб
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Кнопка запису -->
+    <div class="text-center mt-4">
+        <a href="{% if user.is_authenticated %}{% url 'services_booking' %}{% else %}{% url 'login' %}?next={% url 'services_booking' %}{% endif %}"
+           class="btn btn-primary btn-lg px-5 py-3">
+            <i class="fas fa-calendar-check me-2"></i>Записатися на тренування
+        </a>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 0.5rem;
+        overflow: hidden;
+    }
+    .card-header {
+        font-size: 1.25rem;
+    }
+    .table th {
+        background-color: #f8f9fa;
+    }
+    .list-group-item {
+        border-left: 0;
+        border-right: 0;
+    }
+</style>
+{% endblock %}

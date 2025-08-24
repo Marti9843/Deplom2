@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}Головна{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Герой-секція -->
+    <div class="jumbotron text-center bg-light py-5 mb-4 rounded-3 shadow-sm">
+        <h1 class="display-4 fw-bold">Ласкаво просимо до нашого оздоровчого центру!</h1>
+        <p class="lead">Ми пропонуємо найкращі послуги для вашого здоров'я та комфорту</p>
+        <div class="alert alert-info mt-3">
+            <i class="fas fa-wheelchair me-2"></i> ДОСТУПНЕ СЕРЕДОВИЩЕ: Комфортні умови для інвалідів та маломобільних груп
+        </div>
+        <hr class="my-4">
+        <p>Оберіть послугу, яка вас цікавить, та дізнайтеся більше деталей</p>
+    </div>
+
+    <!-- Картки з послугами -->
+<!-- Картки з послугами -->
+<div class="row g-4 mb-5">
+    <!-- Фітнес-зал -->
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-img-container" style="height: 200px; overflow: hidden;">
+                <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top h-100 w-100 object-fit-cover" alt="Фітнес-зал">
+            </div>
+            <div class="card-body">
+                <h5 class="card-title text-primary"><i class="fas fa-dumbbell me-2"></i>Фітнес-зал</h5>
+                <p class="card-text">Сучасне обладнання преміум-класу та індивідуальний підхід до кожного клієнта.</p>
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Персональні тренування</li>
+                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Групові заняття</li>
+                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Кардіо-зона</li>
+                </ul>
+                <a href="{% url 'gym' %}" class="btn btn-outline-primary w-100 detail-button">
+                    <i class="fas fa-info-circle me-2"></i>Детальніше
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Басейн -->
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-img-container" style="height: 200px; overflow: hidden;">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top h-100 w-100 object-fit-cover" alt="Басейн">
+            </div>
+            <div class="card-body">
+                <h5 class="card-title text-primary"><i class="fas fa-swimming-pool me-2"></i>Басейн</h5>
+                <p class="card-text">Сучасний басейн з підігрівом води та різними рівнями глибини для всіх вікових груп.</p>
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Дорослий басейн</li>
+                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Дитячий басейн</li>
+                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Аквааеробіка</li>
+                </ul>
+                <a href="{% url 'pool' %}" class="btn btn-outline-primary w-100 detail-button">
+                    <i class="fas fa-info-circle me-2"></i>Детальніше
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Йога -->
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-img-container" style="height: 200px; overflow: hidden;">
+                <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top h-100 w-100 object-fit-cover" alt="Йога">
+            </div>
+            <div class="card-body">
+                <h5 class="card-title text-primary"><i class="fas fa-spa me-2"></i>Йога</h5>
+                <p class="card-text">Релаксація, розтяжка та покращення здоров'я під керівництвом досвідчених інструкторів.</p>
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Хатха-йога</li>
+                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Віньяса-флоу</li>
+                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Йогатерапія</li>
+                </ul>
+                <a href="{% url 'yoga' %}" class="btn btn-outline-primary w-100 detail-button">
+                    <i class="fas fa-info-circle me-2"></i>Детальніше
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Масаж -->
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-img-container" style="height: 200px; overflow: hidden;">
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img-top h-100 w-100 object-fit-cover" alt="Масаж">
+            </div>
+            <div class="card-body">
+                <h5 class="card-title text-primary"><i class="fas fa-spa me-2"></i>Масаж</h5>
+                <p class="card-text">Професійні масажні процедури для релаксації та відновлення м'язів.</p>
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Лікувальний масаж</li>
+                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Релаксуючий масаж</li>
+                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i>Антицелюлітний масаж</li>
+                </ul>
+                <a href="{% url 'massage' %}" class="btn btn-outline-primary w-100 detail-button">
+                    <i class="fas fa-info-circle me-2"></i>Детальніше
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Секція з перевагами -->
+    <div class="row mt-5 mb-5">
+        <div class="col-12 text-center mb-4">
+            <h2 class="fw-bold">Чому обирають нас?</h2>
+            <p class="lead text-muted">Наші переваги, які роблять нас унікальними</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle mx-auto mb-4" style="width: 80px; height: 80px; line-height: 80px;">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                    <h5 class="card-title">Професійні спеціалісти</h5>
+                    <p class="card-text">Наші тренери та масажисти - сертифіковані спеціалісти з багаторічним досвідом роботи.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle mx-auto mb-4" style="width: 80px; height: 80px; line-height: 80px;">
+                        <i class="fas fa-heartbeat fa-2x"></i>
+                    </div>
+                    <h5 class="card-title">Індивідуальний підхід</h5>
+                    <p class="card-text">Для кожного клієнта розробляємо персональну програму тренувань та процедур.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle mx-auto mb-4" style="width: 80px; height: 80px; line-height: 80px;">
+                        <i class="fas fa-clock fa-2x"></i>
+                    </div>
+                    <h5 class="card-title">Гнучкий графік</h5>
+                    <p class="card-text">Працюємо з ранку до вечора, щоб вам було зручно.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Секція з відгуками -->
+    <div class="row mt-5 mb-5">
+        <div class="col-12 text-center mb-4">
+            <h2 class="fw-bold">Що кажуть наші клієнти</h2>
+            <p class="lead text-muted">Відгуки тих, хто вже відвідав наш центр</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex mb-3">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" class="rounded-circle me-3" width="60" height="60" alt="Клієнт">
+                        <div>
+                            <h5 class="mb-0">Олена Сидорова</h5>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <blockquote class="blockquote mb-0">
+                        <p class="font-italic">"Чудові тренування! За місяць скинула 5 кг. Тренер дуже уважний та професійний."</p>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex mb-3">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" class="rounded-circle me-3" width="60" height="60" alt="Клієнт">
+                        <div>
+                            <h5 class="mb-0">Іван Петренко</h5>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <blockquote class="blockquote mb-0">
+                        <p class="font-italic">"Масаж просто чудовий! Після курсу процедур зникли болі в спині. Дякую майстру!"</p>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex mb-3">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" class="rounded-circle me-3" width="60" height="60" alt="Клієнт">
+                        <div>
+                            <h5 class="mb-0">Марія Коваленко</h5>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <blockquote class="blockquote mb-0">
+                        <p class="font-italic">"Йога допомогла мені позбутися болю в спині. Дуже дякую інструктору за професійність!"</p>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card-img-container {
+        position: relative;
+    }
+    .object-fit-cover {
+        object-fit: cover;
+    }
+    .icon-box {
+        transition: all 0.3s ease;
+    }
+    .card:hover .icon-box {
+        background-color: #0d6efd !important;
+        color: white !important;
+    }
+    .jumbotron {
+        background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        background-size: cover;
+        background-position: center;
+    }
+    .detail-button {
+        transition: all 0.3s ease;
+    }
+    .detail-button:hover {
+        background-color: #0d6efd !important;
+        color: white !important;
+    }
+</style>
+{% endblock %}

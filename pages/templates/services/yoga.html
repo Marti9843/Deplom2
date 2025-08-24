@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}Йога | Зоряний{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Заголовок -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 mb-3"><i class="fas fa-spa text-primary me-2"></i>Студія йоги</h1>
+        <p class="lead">Гармонія тіла, розуму та душі під керівництвом досвідчених інструкторів</p>
+    </div>
+
+    <!-- Напрямки йоги -->
+    <div class="card border-0 shadow-lg mb-5">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0"><i class="fas fa-leaf me-2"></i>Напрямки йоги</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-4">
+                        <h4 class="text-primary"><i class="fas fa-sun me-2"></i>Хатха-йога</h4>
+                        <p>Класичні асани для початківців, що поєднують дихання, концентрацію та рух.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="text-primary"><i class="fas fa-water me-2"></i>Віньяса-флоу</h4>
+                        <p>Динамічні послідовності асан, синхронізовані з диханням.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-4">
+                        <h4 class="text-primary"><i class="fas fa-heartbeat me-2"></i>Йогатерапія</h4>
+                        <p>Спеціальні комплекси для корекції хребта та суглобів.</p>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="text-primary"><i class="fas fa-baby me-2"></i>Дитяча йога</h4>
+                        <p>Ігрові заняття для дітей 5-12 років.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Графік роботи -->
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0"><i class="fas fa-clock me-2"></i>Графік занять</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="alert alert-light">
+                        <h5 class="mb-2">Понеділок - П'ятниця</h5>
+                        <p class="mb-0">08:00 - 22:00</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="alert alert-light">
+                        <h5 class="mb-2">Субота</h5>
+                        <p class="mb-0">08:00 - 20:00</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="alert alert-light">
+                        <h5 class="mb-2">Неділя</h5>
+                        <p class="mb-0">Вихідний</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Прайс-лист групових занять -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="fas fa-users me-2"></i>Прайс-лист групових занять</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Тренер</th>
+                                    <th>Категорія</th>
+                                    <th class="text-center">1 заняття</th>
+                                    <th class="text-center">12 занять (1 місяць)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Ковальчук Олена</td>
+                                    <td>1 категорія</td>
+                                    <td class="text-center">180 ₴</td>
+                                    <td class="text-center">1800 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Петренко Ірина</td>
+                                    <td>2 категорія</td>
+                                    <td class="text-center">220 ₴</td>
+                                    <td class="text-center">2200 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Сидоренко Максим</td>
+                                    <td>3 категорія</td>
+                                    <td class="text-center">260 ₴</td>
+                                    <td class="text-center">2600 ₴</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle me-2"></i>Знижка 10% для людей з інвалідністю та військових (за наявності відповідного посвідчення)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Важлива інформація -->
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0"><i class="fas fa-exclamation-circle me-2"></i>Важливо</h2>
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Запис на заняття обов'язковий (мінімум за 2 години)
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Для першого заняття принесіть зручний одяг та пляшку води
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Заняття проводяться босиком або в спеціальних шкарпетках для йоги
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Рекомендується уникати прийому їжі за 2-3 години до заняття
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Повідомляти про відсутність не пізніше ніж за 3 години до заняття
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Кнопка запису -->
+    <div class="text-center mt-4">
+        <a href="{% if user.is_authenticated %}{% url 'services_booking' %}{% else %}{% url 'login' %}?next={% url 'services_booking' %}{% endif %}"
+           class="btn btn-primary btn-lg px-5 py-3">
+            <i class="fas fa-calendar-check me-2"></i>Записатися на заняття
+        </a>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 0.5rem;
+        overflow: hidden;
+    }
+    .card-header {
+        font-size: 1.25rem;
+    }
+    .table th {
+        background-color: #f8f9fa;
+    }
+    .list-group-item {
+        border-left: 0;
+        border-right: 0;
+    }
+    .alert-light {
+        background-color: #f8f9fa;
+    }
+    h4.text-primary {
+        color: #0d6efd;
+    }
+</style>
+{% endblock %}

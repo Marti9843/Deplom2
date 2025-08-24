@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Масажні послуги | Зоряний{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Заголовок -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 mb-3"><i class="fas fa-spa text-primary me-2"></i>Масажні послуги</h1>
+        <p class="lead">Професійний масаж для відновлення сил та оздоровлення організму</p>
+    </div>
+
+    <!-- Види масажу -->
+    <div class="card border-0 shadow-lg mb-5">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0"><i class="fas fa-hands-helping me-2"></i>Види масажу</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <!-- Масаж 1 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874" class="card-img-top" alt="Класичний масаж" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h4 class="text-primary">Класичний масаж</h4>
+                            <p>Універсальний масаж всього тіла для розслаблення м'язів та поліпшення кровообігу.</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item"><i class="fas fa-clock text-primary me-2"></i>60/90 хв</li>
+                                <li class="list-group-item"><i class="fas fa-money-bill-wave text-primary me-2"></i>500/700 ₴</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Масаж 2 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874" class="card-img-top" alt="Лікувальний масаж" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h4 class="text-primary">Лікувальний масаж</h4>
+                            <p>Спеціалізовані техніки для усунення болю в спині та відновлення м'язів.</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item"><i class="fas fa-clock text-primary me-2"></i>60/90 хв</li>
+                                <li class="list-group-item"><i class="fas fa-money-bill-wave text-primary me-2"></i>600/850 ₴</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Масаж 3 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874" class="card-img-top" alt="Антицелюлітний масаж" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h4 class="text-primary">Антицелюлітний масаж</h4>
+                            <p>Спеціальний масаж для покращення стану шкіри та боротьби з целюлітом.</p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item"><i class="fas fa-clock text-primary me-2"></i>60 хв</li>
+                                <li class="list-group-item"><i class="fas fa-money-bill-wave text-primary me-2"></i>550 ₴</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-4">
+                <i class="fas fa-info-circle me-2"></i>
+                Знижка 10% для людей з інвалідністю та військових (за наявності відповідного посвідчення)
+            </div>
+        </div>
+    </div>
+
+    <!-- Графік роботи -->
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0"><i class="fas fa-clock me-2"></i>Графік роботи</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="alert alert-light">
+                        <h5 class="mb-2">Понеділок - П'ятниця</h5>
+                        <p class="mb-0">08:00 - 22:00</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="alert alert-light">
+                        <h5 class="mb-2">Субота</h5>
+                        <p class="mb-0">08:00 - 20:00</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="alert alert-light">
+                        <h5 class="mb-2">Неділя</h5>
+                        <p class="mb-0">Вихідний</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Важлива інформація -->
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0"><i class="fas fa-exclamation-circle me-2"></i>Важливо</h2>
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Масаж не проводиться при температурі, гострих запальних процесах та шкірних захворюваннях
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Рекомендується прийняти душ перед процедурою
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Після масажу бажано відпочити 15-20 хвилин
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Протягом 2 годин після процедури не рекомендується інтенсивне фізичне навантаження
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Запис на процедуру обов'язковий (мінімум за 3 години)
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Скасування запису не пізніше ніж за 3 години до процедури
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Кнопка запису -->
+    <div class="text-center mt-4">
+        <a href="{% if user.is_authenticated %}{% url 'services_booking' %}{% else %}{% url 'login' %}?next={% url 'services_booking' %}{% endif %}"
+           class="btn btn-primary btn-lg px-5 py-3">
+            <i class="fas fa-calendar-check me-2"></i>Записатися на масаж
+        </a>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 0.5rem;
+        overflow: hidden;
+    }
+    .card-header {
+        font-size: 1.25rem;
+    }
+    .list-group-item {
+        border-left: 0;
+        border-right: 0;
+    }
+    .alert-light {
+        background-color: #f8f9fa;
+    }
+    h4.text-primary {
+        color: #0d6efd;
+    }
+    .card-img-top {
+        height: 200px;
+        object-fit: cover;
+    }
+</style>
+{% endblock %}

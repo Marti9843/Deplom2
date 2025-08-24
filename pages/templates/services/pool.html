@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+
+{% block title %}Басейн | Зоряний{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Заголовок -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 mb-3"><i class="fas fa-swimming-pool text-primary me-2"></i>Басейн</h1>
+        <p class="lead">Сучасний басейн для дорослих та дітей з підігрівом води</p>
+    </div>
+
+    <!-- Характеристики -->
+    <div class="card border-0 shadow-lg mb-5">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0"><i class="fas fa-info-circle me-2"></i>Характеристики басейну</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><i class="fas fa-ruler-combined text-primary me-2"></i>Розмір: 25×12 м</li>
+                        <li class="list-group-item"><i class="fas fa-tint text-primary me-2"></i>Глибина: 1.2-2.5 м</li>
+                        <li class="list-group-item"><i class="fas fa-thermometer-half text-primary me-2"></i>Температура води: 28-30°C</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><i class="fas fa-shower text-primary me-2"></i>Сучасна система очищення води</li>
+                        <li class="list-group-item"><i class="fas fa-wheelchair text-primary me-2"></i>Підйомник для людей з обмеженими можливостями</li>
+                        <li class="list-group-item"><i class="fas fa-child text-primary me-2"></i>Окрема дитяча зона</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Графік роботи -->
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0"><i class="fas fa-clock me-2"></i>Графік роботи</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="alert alert-light">
+                        <h5 class="mb-2">Понеділок - П'ятниця</h5>
+                        <p class="mb-0">08:00 - 22:00</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="alert alert-light">
+                        <h5 class="mb-2">Субота</h5>
+                        <p class="mb-0">08:00 - 20:00</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="alert alert-light">
+                        <h5 class="mb-2">Неділя</h5>
+                        <p class="mb-0">Вихідний</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Прайс-лист -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="fas fa-tags me-2"></i>Прайс-лист</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Тип абонементу</th>
+                                    <th class="text-center">8:00-17:00</th>
+                                    <th class="text-center">8:00-22:00</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1 відвідування</td>
+                                    <td class="text-center">-</td>
+                                    <td class="text-center">200 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>8 відвідувань</td>
+                                    <td class="text-center">1200 ₴</td>
+                                    <td class="text-center">1500 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>12 відвідувань</td>
+                                    <td class="text-center">1500 ₴</td>
+                                    <td class="text-center">1800 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>36 відвідувань</td>
+                                    <td class="text-center">-</td>
+                                    <td class="text-center">3600 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Безлімітний 1 місяць</td>
+                                    <td class="text-center">1400 ₴</td>
+                                    <td class="text-center">1700 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Безлімітний 3 місяці</td>
+                                    <td class="text-center">3500 ₴</td>
+                                    <td class="text-center">4200 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Безлімітний 6 місяців</td>
+                                    <td class="text-center">-</td>
+                                    <td class="text-center">6000 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Безлімітний 12 місяців</td>
+                                    <td class="text-center">-</td>
+                                    <td class="text-center">9500 ₴</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle me-2"></i>Знижка 15% для студентів, людей з інвалідністю та військових (за наявності відповідного посвідчення)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Персональні тренування -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="fas fa-user-tie me-2"></i>Персональні тренування</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Тренер</th>
+                                    <th>Категорія</th>
+                                    <th class="text-center">1 заняття</th>
+                                    <th class="text-center">8 занять</th>
+                                    <th class="text-center">12 занять</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Коваленко Олексій</td>
+                                    <td>1 категорія</td>
+                                    <td class="text-center">300 ₴</td>
+                                    <td class="text-center">2000 ₴</td>
+                                    <td class="text-center">2700 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Петренко Ірина</td>
+                                    <td>2 категорія</td>
+                                    <td class="text-center">350 ₴</td>
+                                    <td class="text-center">2400 ₴</td>
+                                    <td class="text-center">3200 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Сидоренко Максим</td>
+                                    <td>3 категорія</td>
+                                    <td class="text-center">400 ₴</td>
+                                    <td class="text-center">2800 ₴</td>
+                                    <td class="text-center">3600 ₴</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Групові заняття -->
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="fas fa-users me-2"></i>Групові заняття</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Тренер</th>
+                                    <th>Категорія</th>
+                                    <th class="text-center">1 заняття</th>
+                                    <th class="text-center">8 занять</th>
+                                    <th class="text-center">12 занять</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Мельник Анна</td>
+                                    <td>1 категорія</td>
+                                    <td class="text-center">200 ₴</td>
+                                    <td class="text-center">1400 ₴</td>
+                                    <td class="text-center">1900 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Шевченко Віктор</td>
+                                    <td>2 категорія</td>
+                                    <td class="text-center">250 ₴</td>
+                                    <td class="text-center">1800 ₴</td>
+                                    <td class="text-center">2400 ₴</td>
+                                </tr>
+                                <tr>
+                                    <td>Бондаренко Олена</td>
+                                    <td>3 категорія</td>
+                                    <td class="text-center">300 ₴</td>
+                                    <td class="text-center">2200 ₴</td>
+                                    <td class="text-center">2900 ₴</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Важлива інформація -->
+    <div class="card border-0 shadow-sm mb-5">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0"><i class="fas fa-exclamation-circle me-2"></i>Правила відвідування</h2>
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Обов'язкове медичне довідкове (дійсна 3 місяці)
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Діти до 12 років - тільки у супроводі дорослих
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Обов'язкове душування перед відвідуванням басейну
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-check-circle text-primary me-2"></i>
+                    Купальний ковпак обов'язковий для всіх відвідувачів
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Кнопка запису -->
+    <div class="text-center mt-4">
+        <a href="{% if user.is_authenticated %}{% url 'services_booking' %}{% else %}{% url 'login' %}?next={% url 'services_booking' %}{% endif %}"
+           class="btn btn-primary btn-lg px-5 py-3">
+            <i class="fas fa-calendar-check me-2"></i>Записатися на заняття
+        </a>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 0.5rem;
+        overflow: hidden;
+    }
+    .card-header {
+        font-size: 1.25rem;
+    }
+    .table th {
+        background-color: #f8f9fa;
+    }
+    .list-group-item {
+        border-left: 0;
+        border-right: 0;
+    }
+    .alert-light {
+        background-color: #f8f9fa;
+    }
+</style>
+{% endblock %}

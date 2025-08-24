@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Мій Сайт{% endblock %}</title>
+    <!-- Підключаємо Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Підключаємо Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Підключаємо Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <!-- Ваші власні стилі -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #ffffff;
+            box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            position: fixed;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333333;
+            display: block;
+            margin-bottom: 2rem;
+        }
+        .sidebar .nav-link {
+            color: #333333;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .sidebar .nav-link:hover {
+            background-color: #007bff;
+            color: #ffffff !important;
+        }
+        .content {
+            margin-left: 250px; /* Відступ для бічної панелі */
+            padding: 2rem;
+            flex-grow: 1;
+        }
+        .btn-new-chat {
+            background-color: #007bff;
+            color: #ffffff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            width: 100%;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+        .btn-new-chat:hover {
+            background-color: #0056b3;
+        }
+        .auth-buttons {
+            margin-top: auto; /* Переміщуємо кнопки вниз */
+            padding: 1rem 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        .auth-buttons .btn {
+            width: 100%;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .auth-buttons .btn-primary {
+            background-color: #007bff;
+            border: none;
+        }
+        .auth-buttons .btn-primary:hover {
+            background-color: #0056b3;
+        }
+        .auth-buttons .btn-secondary {
+            background-color: #6c757d;
+            border: none;
+        }
+        .auth-buttons .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .user-info a {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #007bff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.75rem;
+            font-size: 0.9rem;
+        }
+        .user-name {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none !important;
+        }
+        .user-info:hover {
+            background-color: #e9ecef;
+        }
+        .user-name:hover {
+            color: #007bff !important;
+            text-decoration: none !important;
+        }
+        .logout-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .logout-btn:hover {
+            background-color: #c82333;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Бічна панель навігації -->
+    <div class="sidebar">
+        <a class="navbar-brand" href="{% url 'home' %}">Розділи сайту</a>
+        {% if user.is_authenticated %}
+            <button class="btn-new-chat" onclick="location.href='{% url 'services_booking' %}'">Запис на послуги</button>
+        {% endif %}
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'home' %}">Головна</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'about' %}">Про нас</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'contact' %}">Контакти</a>
+            </li>
+        </ul>
+
+        <!-- Кнопки входу -->
+        <div class="auth-buttons">
+            {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}" class="user-info" style="text-decoration: none;">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span class="user-name">{{ user.username }}</span>
+                </a>
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn logout-btn">
+                        <i class="fas fa-sign-out-alt me-1"></i> Вийти
+                    </button>
+                </form>
+            {% else %}
+                <button class="btn btn-secondary" onclick="location.href='{% url 'login' %}'">
+                    <i class="fas fa-sign-in-alt me-1"></i> Увійти
+                </button>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Основний контент -->
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- Підключаємо Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Підключаємо Flatpickr JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <!-- Підключаємо українську локалізацію Flatpickr -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/uk.js"></script>
+    <!-- JavaScript для валідації форм -->
+    <script>
+        (function () {
+            'use strict'
+
+            // Отримуємо всі форми, які потребують валідації
+            var forms = document.querySelectorAll('.needs-validation')
+
+            // Перевіряємо кожну форму
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+        })()
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Ініціалізація Flatpickr для поля дати
+            flatpickr('#id_date', {
+                dateFormat: 'Y-m-d',  // Формат дати: рік-місяць-день
+                locale: 'uk',  // Українська локалізація
+            });
+
+            // Ініціалізація Flatpickr для поля часу
+            flatpickr('#id_time', {
+                enableTime: true,
+                noCalendar: true,
+                dateFormat: 'H:i',  // Формат часу: години:хвилини
+                time_24hr: true,
+                locale: 'uk',  // Українська локалізація
+            });
+        });
+    </script>
+</body>
+</html>
